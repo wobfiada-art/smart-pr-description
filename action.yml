@@ -1,5 +1,5 @@
 name: 'Smart PR Description'
-description: 'Auto-generate pull request descriptions from commits and diffs. Works instantly with zero API key; optional AI enhancement via OpenAI.'
+description: 'Auto-generate pull request descriptions from commits and diffs. Zero API key required.'
 author: 'wobfiada-art'
 
 branding:
