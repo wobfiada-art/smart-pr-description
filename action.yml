@@ -1,0 +1,49 @@
+name: 'Smart PR Description'
+description: 'Auto-generate pull request descriptions from commits and diffs. Works instantly with zero API key; optional AI enhancement via OpenAI.'
+author: 'wobfiada-art'
+
+branding:
+  icon: 'edit-3'
+  color: 'blue'
+
+inputs:
+  mode:
+    description: 'Generation mode: smart (free, no API key) or ai (requires OPENAI_API_KEY secret)'
+    required: false
+    default: 'smart'
+  overwrite:
+    description: 'Overwrite existing PR description (default: only fill when empty)'
+    required: false
+    default: 'false'
+  template:
+    description: 'Description template: detailed, concise, or changelog'
+    required: false
+    default: 'detailed'
+  language:
+    description: 'Output language: en or zh'
+    required: false
+    default: 'en'
+  openai-model:
+    description: 'OpenAI model for AI mode (default: gpt-4o-mini)'
+    required: false
+    default: 'gpt-4o-mini'
+  max-commits:
+    description: 'Maximum number of commits to include in the description'
+    required: false
+    default: '20'
+  footer:
+    description: 'Custom footer text appended to the description (leave empty for default badge)'
+    required: false
+    default: ''
+
+outputs:
+  description:
+    description: 'The generated PR description'
+  mode-used:
+    description: 'The mode that was actually used (smart or ai)'
+  files-changed:
+    description: 'Number of files changed in the PR'
+
+runs:
+  using: 'node20'
+  main: 'dist/index.js'

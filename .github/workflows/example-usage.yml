@@ -1,0 +1,21 @@
+# Example workflow — copy this to your project's .github/workflows/pr-description.yml
+name: Auto PR Description
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  pull-requests: write
+  contents: read
+
+jobs:
+  describe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: wobfiada-art/smart-pr-description@v1
+        with:
+          mode: smart
+          language: en
+          template: detailed
